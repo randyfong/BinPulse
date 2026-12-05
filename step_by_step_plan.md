@@ -89,14 +89,18 @@ BinPulse/
    - `GET /api/rules?city=sf-ca` — Returns the full rulebook for local tag filtering in the UI.
 
 ## Step 5: Implement `frontend/` (UI 03 — City Rules & Prep Explorer)
-1. **City Switcher (`CitySwitcher.tsx`):**
-   - Top bar pills for `San Francisco, CA`, `Berlin, DE`, and `New York, NY` that swap the active city and re-evaluate any active search.
-2. **Multi-Modal Input Bar (`MultiModalInput.tsx` & `WebcamDrawer.tsx`):**
+1. **Top Navigation & City Switcher (`CitySwitcher.tsx`):**
+   - Left: `B` logo badge with `BinPulse / Official City Rules`.
+   - Center: Navigation tabs (`Live Scan`, `Sort Score`, `City Rules` active with bottom underline, `Building View`).
+   - Right: City switcher pills (`San Francisco, CA` active dark pill, `Berlin, DE`, `New York, NY`) that swap the active city and re-evaluate any active search.
+2. **Search & Multi-Modal Input Bar (`MultiModalInput.tsx` & `WebcamDrawer.tsx`):**
+   - Full-width rounded search bar (`Search an item or material (e.g. "plastic film", "coffee cup", "foil")...`) with a right-aligned grounding badge (e.g., `Grounded in Recology SF`, updating per active city).
    - **Text Entry:** Debounced search calling `POST /api/classify` + instant local tag filtering from `GET /api/rules`.
    - **Image Upload:** Drag-and-drop / file picker (`jpeg`, `png`, `webp`) converted to base64.
    - **Laptop Webcam:** Toggleable `navigator.mediaDevices.getUserMedia` drawer with a 1-click "Capture & Classify" button.
 3. **3-Stream Matrix (`StreamMatrix.tsx`):**
-   - Render **Recycle · Blue**, **Compost · Green**, and **Trash · Black** columns with prep-step callouts and 1-tap ambiguity confirmation prompts when `needs_confirmation` is true.
+   - Three equal-width rounded cards on a warm off-white canvas: **Recycle · Blue** (blue dot & blue-tinted callout), **Compost · Green** (green dot & green-tinted callout), and **Trash · Black** (dark dot & neutral gray callout).
+   - Each card renders a stream summary, a highlighted **Prep Rule** (or **When in doubt**) callout box, a bulleted list of example items, and 1-tap ambiguity confirmation prompts when `needs_confirmation` is true.
 
 ## Step 6: Verification
 1. **Rulebook Validation:** Run `scripts/validate-rules.ts` to confirm `data/rules/*.json` conform to `shared/` schemas.
