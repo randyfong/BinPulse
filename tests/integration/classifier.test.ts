@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, it } from "node:test";
 import { ClassificationResultSchema } from "@binpulse/shared";
 import { classifyItem } from "../../gemini-classifier/src/classifier.js";
@@ -61,6 +63,103 @@ describe("classifyItem integration", () => {
       assert.equal(parsed.material, "metal");
       assert.ok(parsed.confidence >= 0 && parsed.confidence <= 1);
       assert.ok(Array.isArray(parsed.suggested_tags));
+    }
+  );
+
+  it(
+    "classifies an ambiguous item with ambiguity_flags",
+    { skip: !hasApiKey },
+    async () => {
+      const result = await classifyItem({ text: "greasy pizza box" });
+      const parsed = ClassificationResultSchema.parse(result);
+      assert.ok(parsed.confidence >= 0 && parsed.confidence <= 1);
+      assert.ok(Array.isArray(parsed.ambiguity_flags));
+      assert.ok(parsed.suggested_tags.length >= 1);
+    }
+  );
+
+  it(
+    "classifies a plastic film item",
+    { skip: !hasApiKey },
+    async () => {
+      const result = await classifyItem({ text: "plastic grocery bag" });
+      const parsed = ClassificationResultSchema.parse(result);
+      assert.equal(parsed.material, "plastic_film");
+      assert.ok(parsed.confidence >= 0 && parsed.confidence <= 1);
+    }
+  );
+
+  it(
+    "classifies an imageBase64 input",
+    { skip: !hasApiKey },
+    async () => {
+      // 1x1 transparent PNG
+      const tinyPngBase64 =
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+      const result = await classifyItem({
+        text: "clear plastic water bottle",
+        imageBase64: tinyPngBase64,
+        mimeType: "image/png",
+      });
+      const parsed = ClassificationResultSchema.parse(result);
+      assert.ok(parsed.confidence >= 0 && parsed.confidence <= 1);
+      assert.ok(Array.isArray(parsed.suggested_tags));
+    }
+  );
+
+  it(
+    "classifies generated aluminum-soda-can.jpg without text",
+    { skip: !hasApiKey },
+    async () => {
+      const img = readFileSync(
+        resolve("tests/fixtures/aluminum-soda-can.jpg")
+      ).toString("base64");
+      const result = await classifyItem({
+        imageBase64: img,
+        mimeType: "image/jpeg",
+      });
+      const parsed = ClassificationResultSchema.parse(result);
+      assert.equal(parsed.material, "metal");
+      assert.ok(parsed.confidence >= 0.7);
+    }
+  );
+
+  it(
+    "classifies generated greasy-pizza-box.jpg without text",
+    { skip: !hasApiKey },
+    async () => {
+      const img = readFileSync(
+        resolve("tests/fixtures/greasy-pizza-box.jpg")
+      ).toString("base64");
+      const result = await classifyItem({
+        imageBase64: img,
+        mimeType: "image/jpeg",
+      });
+      const parsed = ClassificationResultSchema.parse(result);
+      assert.ok(
+        parsed.material === "cardboard" ||
+          parsed.material === "paper" ||
+          parsed.material === "organic",
+        `Expected cardboard, paper, or organic, got ${parsed.material}`
+      );
+      assert.ok(parsed.confidence >= 0 && parsed.confidence <= 1);
+    }
+  );
+
+  it(
+    "classifies generated plastic-grocery-bag.jpg without text",
+    { skip: !hasApiKey },
+    async () => {
+      const img = readFileSync(
+        resolve("tests/fixtures/plastic-grocery-bag.jpg")
+      ).toString("base64");
+      const result = await classifyItem({
+        imageBase64: img,
+        mimeType: "image/jpeg",
+      });
+      const parsed = ClassificationResultSchema.parse(result);
+      assert.equal(parsed.material, "plastic_film");
+      assert.ok(parsed.confidence >= 0.7);
     }
   );
 });
