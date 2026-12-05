@@ -5,6 +5,7 @@ import { describe, it } from "node:test";
 import { ClassificationResultSchema } from "@binpulse/shared";
 import { classifyItem } from "../../gemini-classifier/src/classifier.js";
 import { buildUserPrompt, SYSTEM_PROMPT } from "../../gemini-classifier/src/prompts.js";
+import { evaluateClassification } from "../../backend/src/engine/ruleEngine.js";
 
 describe("prompts", () => {
   it("builds a text prompt when text is provided", () => {
@@ -160,6 +161,42 @@ describe("classifyItem integration", () => {
       const parsed = ClassificationResultSchema.parse(result);
       assert.equal(parsed.material, "plastic_film");
       assert.ok(parsed.confidence >= 0.7);
+    }
+  );
+});
+
+describe("end-to-end bin classification (recycling, compost, trash)", () => {
+  const hasApiKey = Boolean(process.env.GEMINI_API_KEY?.trim());
+
+  it(
+    "classifies aluminum soda can into recycle bin (sf-ca)",
+    { skip: !hasApiKey },
+    async () => {
+      const classification = await classifyItem({ text: "aluminum soda can" });
+      const decision = evaluateClassification("sf-ca", classification);
+      assert.equal(decision.bin, "recycle");
+    }
+  );
+
+  it(
+    "classifies banana peel into compost bin (sf-ca)",
+    { skip: !hasApiKey },
+    async () => {
+      const classification = await classifyItem({ text: "banana peel" });
+      const decision = evaluateClassification("sf-ca", classification);
+      assert.equal(decision.bin, "compost");
+    }
+  );
+
+  it(
+    "classifies plastic grocery bag into trash bin (sf-ca)",
+    { skip: !hasApiKey },
+    async () => {
+      const classification = await classifyItem({
+        text: "plastic grocery bag",
+      });
+      const decision = evaluateClassification("sf-ca", classification);
+      assert.equal(decision.bin, "trash");
     }
   );
 });
