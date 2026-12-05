@@ -200,3 +200,122 @@ describe("end-to-end bin classification (recycling, compost, trash)", () => {
     }
   );
 });
+
+describe("end-to-end bin classification using image input", () => {
+  const hasApiKey = Boolean(process.env.GEMINI_API_KEY?.trim());
+  const loadFixture = (name: string) =>
+    readFileSync(resolve("tests/fixtures", name)).toString("base64");
+
+  it(
+    "classifies aluminum-soda-can.jpg into recycle bin (sf-ca)",
+    { skip: !hasApiKey },
+    async () => {
+      const classification = await classifyItem({
+        imageBase64: loadFixture("aluminum-soda-can.jpg"),
+        mimeType: "image/jpeg",
+      });
+      const decision = evaluateClassification("sf-ca", classification);
+      assert.equal(decision.bin, "recycle");
+    }
+  );
+
+  it(
+    "classifies banana-peel.jpg into compost bin (sf-ca)",
+    { skip: !hasApiKey },
+    async () => {
+      const classification = await classifyItem({
+        imageBase64: loadFixture("banana-peel.jpg"),
+        mimeType: "image/jpeg",
+      });
+      assert.equal(classification.material, "organic");
+      const decision = evaluateClassification("sf-ca", classification);
+      assert.equal(decision.bin, "compost");
+    }
+  );
+
+  it(
+    "classifies plastic-grocery-bag.jpg into trash bin (sf-ca)",
+    { skip: !hasApiKey },
+    async () => {
+      const classification = await classifyItem({
+        imageBase64: loadFixture("plastic-grocery-bag.jpg"),
+        mimeType: "image/jpeg",
+      });
+      const decision = evaluateClassification("sf-ca", classification);
+      assert.equal(decision.bin, "trash");
+    }
+  );
+
+  it(
+    "evaluates greasy-pizza-box.jpg across cities (sf-ca, nyc-ny, berlin-de)",
+    { skip: !hasApiKey },
+    async () => {
+      const classification = await classifyItem({
+        imageBase64: loadFixture("greasy-pizza-box.jpg"),
+        mimeType: "image/jpeg",
+      });
+      const parsed = ClassificationResultSchema.parse(classification);
+      assert.ok(parsed.suggested_tags.length >= 1);
+
+      for (const city of ["sf-ca", "nyc-ny", "berlin-de"] as const) {
+        const decision = evaluateClassification(city, parsed);
+        assert.ok(
+          ["recycle", "compost", "trash"].includes(decision.bin),
+          `Unexpected bin ${decision.bin} for ${city}`
+        );
+      }
+    }
+  );
+});
+
+describe("image stress & robustness tests", () => {
+  const hasApiKey = Boolean(process.env.GEMINI_API_KEY?.trim());
+  const loadFixture = (name: string) =>
+    readFileSync(resolve("tests/fixtures", name)).toString("base64");
+
+  it(
+    "handles conflicting text and image input without crashing",
+    { skip: !hasApiKey },
+    async () => {
+      const classification = await classifyItem({
+        text: "banana peel",
+        imageBase64: loadFixture("aluminum-soda-can.jpg"),
+        mimeType: "image/jpeg",
+      });
+      const parsed = ClassificationResultSchema.parse(classification);
+      const decision = evaluateClassification("sf-ca", parsed);
+      assert.ok(["recycle", "compost", "trash"].includes(decision.bin));
+    }
+  );
+
+  it(
+    "returns low confidence or ambiguity_flags for blank 1x1 PNG without text",
+    { skip: !hasApiKey },
+    async () => {
+      const tinyPngBase64 =
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+      const classification = await classifyItem({
+        imageBase64: tinyPngBase64,
+        mimeType: "image/png",
+      });
+      const parsed = ClassificationResultSchema.parse(classification);
+      assert.ok(
+        parsed.confidence <= 0.7 || parsed.ambiguity_flags.length > 0,
+        `Expected low confidence or ambiguity_flags for blank image, got confidence=${parsed.confidence}`
+      );
+    }
+  );
+
+  it(
+    "rejects malformed base64 image payload cleanly",
+    { skip: !hasApiKey },
+    async () => {
+      await assert.rejects(() =>
+        classifyItem({
+          imageBase64: "not-valid-base64!!!",
+          mimeType: "image/jpeg",
+        })
+      );
+    }
+  );
+});
