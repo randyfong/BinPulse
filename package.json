@@ -1,0 +1,16 @@
+{
+  "name": "binpulse",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "gemini-classifier",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=@binpulse/backend",
+    "dev:frontend": "npm run dev --workspace=@binpulse/frontend",
+    "validate:rules": "npx tsx scripts/validate-rules.ts"
+  }
+}
