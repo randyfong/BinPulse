@@ -4,7 +4,7 @@ import type { ClassificationResult } from "@binpulse/shared";
 import {
   evaluateClassification,
   getRulesForCity,
-} from "../src/engine/ruleEngine.js";
+} from "../../backend/src/engine/ruleEngine.js";
 
 describe("ruleEngine", () => {
   it("loads rulebooks for all supported cities", () => {

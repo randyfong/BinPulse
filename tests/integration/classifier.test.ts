@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { ClassificationResultSchema } from "@binpulse/shared";
-import { classifyItem } from "../src/classifier.js";
-import { buildUserPrompt, SYSTEM_PROMPT } from "../src/prompts.js";
+import { classifyItem } from "../../gemini-classifier/src/classifier.js";
+import { buildUserPrompt, SYSTEM_PROMPT } from "../../gemini-classifier/src/prompts.js";
 
 describe("prompts", () => {
   it("builds a text prompt when text is provided", () => {
