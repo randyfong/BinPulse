@@ -43,6 +43,9 @@ classifyRouter.post("/", async (req: Request, res: Response) => {
     });
   } catch (err) {
     console.error("Classification error:", err);
+    if (err instanceof Error && err.cause) {
+      console.error("Classification error cause:", err.cause);
+    }
     res.status(500).json({
       error:
         err instanceof Error
