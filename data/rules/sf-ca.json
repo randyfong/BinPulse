@@ -1,0 +1,77 @@
+[
+  {
+    "id": "sf-greasy-pizza-box",
+    "item_tags": ["pizza box", "greasy pizza box", "soiled cardboard", "food-soiled paper"],
+    "material": "cardboard",
+    "bin": "compost",
+    "prep_step": "Remove any leftover food or plastic liner; tear off clean lid to recycle if desired, and compost the greasy bottom.",
+    "uncertainty_prompt": "Is the cardboard heavily soaked with grease or cheese?",
+    "official_ref": "Recology SF - What Goes Where",
+    "official_url": "https://www.recology.com/recology-san-francisco/what-goes-where/"
+  },
+  {
+    "id": "sf-clean-cardboard",
+    "item_tags": ["cardboard", "shipping box", "clean cardboard", "corrugated box"],
+    "material": "cardboard",
+    "bin": "recycle",
+    "prep_step": "Flatten boxes and remove packing tape or foam inserts.",
+    "official_ref": "Recology SF - Blue Bin Recycling",
+    "official_url": "https://www.recology.com/recology-san-francisco/what-goes-where/"
+  },
+  {
+    "id": "sf-coffee-cup",
+    "item_tags": ["coffee cup", "paper coffee cup", "disposable cup", "hot cup"],
+    "material": "mixed",
+    "bin": "trash",
+    "prep_step": "Empty remaining liquid, remove plastic lid (recycle lid separately), and place plastic-lined paper cup in trash unless BPI-certified compostable.",
+    "uncertainty_prompt": "Does the cup have a BPI-certified compostable label?",
+    "official_ref": "Recology SF - Coffee Cups",
+    "official_url": "https://www.recology.com/recology-san-francisco/what-goes-where/"
+  },
+  {
+    "id": "sf-plastic-lid",
+    "item_tags": ["coffee lid", "plastic lid", "cup lid", "rigid plastic lid"],
+    "material": "plastic_rigid",
+    "bin": "recycle",
+    "prep_step": "Rinse off any beverage residue and place loose in the blue recycling bin.",
+    "official_ref": "Recology SF - Plastics",
+    "official_url": "https://www.recology.com/recology-san-francisco/what-goes-where/"
+  },
+  {
+    "id": "sf-plastic-film",
+    "item_tags": ["plastic bag", "plastic film", "cling wrap", "bubble wrap", "chip bag"],
+    "material": "plastic_film",
+    "bin": "trash",
+    "prep_step": "Loose plastic film tangles sorting machinery; place in trash or return clean, dry bags to retail drop-off.",
+    "uncertainty_prompt": "Is this stretchy plastic film or a rigid plastic container?",
+    "official_ref": "Recology SF - Plastic Bags & Film",
+    "official_url": "https://www.recology.com/recology-san-francisco/what-goes-where/"
+  },
+  {
+    "id": "sf-aluminum-can",
+    "item_tags": ["aluminum can", "soda can", "beer can", "tin can", "metal can"],
+    "material": "metal",
+    "bin": "recycle",
+    "prep_step": "Empty and lightly rinse; do not crush cans if possible.",
+    "official_ref": "Recology SF - Metals",
+    "official_url": "https://www.recology.com/recology-san-francisco/what-goes-where/"
+  },
+  {
+    "id": "sf-glass-bottle",
+    "item_tags": ["glass bottle", "glass jar", "wine bottle", "beer bottle"],
+    "material": "glass",
+    "bin": "recycle",
+    "prep_step": "Empty and rinse; remove metal or plastic caps and recycle separately.",
+    "official_ref": "Recology SF - Glass",
+    "official_url": "https://www.recology.com/recology-san-francisco/what-goes-where/"
+  },
+  {
+    "id": "sf-food-scraps",
+    "item_tags": ["food scraps", "banana peel", "coffee grounds", "apple core", "leftovers"],
+    "material": "organic",
+    "bin": "compost",
+    "prep_step": "Place directly in the green compost bin; no plastic bags.",
+    "official_ref": "Recology SF - Compost",
+    "official_url": "https://www.recology.com/recology-san-francisco/what-goes-where/"
+  }
+]

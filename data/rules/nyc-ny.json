@@ -1,0 +1,77 @@
+[
+  {
+    "id": "nyc-greasy-pizza-box",
+    "item_tags": ["pizza box", "greasy pizza box", "soiled cardboard", "food-soiled paper"],
+    "material": "cardboard",
+    "bin": "compost",
+    "prep_step": "Remove leftover food; place food-soiled cardboard in your NYC curbside compost (brown) bin.",
+    "uncertainty_prompt": "Does your building have NYC curbside composting available?",
+    "official_ref": "DSNY - Curbside Composting",
+    "official_url": "https://www.nyc.gov/assets/dsny/site/services/food-scraps-and-yard-waste-page/overview-food-scraps"
+  },
+  {
+    "id": "nyc-clean-cardboard",
+    "item_tags": ["cardboard", "shipping box", "clean cardboard", "corrugated box"],
+    "material": "cardboard",
+    "bin": "recycle",
+    "prep_step": "Flatten and bundle clean cardboard for paper & cardboard recycling.",
+    "official_ref": "DSNY - Paper & Cardboard Recycling",
+    "official_url": "https://www.nyc.gov/assets/dsny/site/services/recycling/what-to-recycle"
+  },
+  {
+    "id": "nyc-coffee-cup",
+    "item_tags": ["coffee cup", "paper coffee cup", "disposable cup", "hot cup"],
+    "material": "mixed",
+    "bin": "trash",
+    "prep_step": "Empty liquid, recycle the rigid plastic lid, and place the wax/plastic-lined paper cup in trash.",
+    "uncertainty_prompt": "Is the cup paper with a plastic lining?",
+    "official_ref": "DSNY - What to Recycle",
+    "official_url": "https://www.nyc.gov/assets/dsny/site/services/recycling/what-to-recycle"
+  },
+  {
+    "id": "nyc-plastic-lid",
+    "item_tags": ["coffee lid", "plastic lid", "cup lid", "rigid plastic lid"],
+    "material": "plastic_rigid",
+    "bin": "recycle",
+    "prep_step": "Rinse and place rigid plastic lids in Metal, Glass & Plastic recycling.",
+    "official_ref": "DSNY - Metal, Glass & Plastic",
+    "official_url": "https://www.nyc.gov/assets/dsny/site/services/recycling/what-to-recycle"
+  },
+  {
+    "id": "nyc-plastic-film",
+    "item_tags": ["plastic bag", "plastic film", "cling wrap", "bubble wrap", "chip bag"],
+    "material": "plastic_film",
+    "bin": "trash",
+    "prep_step": "Do not place plastic bags or film in curbside recycling; put in trash or return clean bags to retail drop-off.",
+    "uncertainty_prompt": "Is this flexible plastic film or a rigid plastic container?",
+    "official_ref": "DSNY - Plastic Bags & Film",
+    "official_url": "https://www.nyc.gov/assets/dsny/site/services/recycling/what-to-recycle"
+  },
+  {
+    "id": "nyc-aluminum-can",
+    "item_tags": ["aluminum can", "soda can", "beer can", "tin can", "metal can"],
+    "material": "metal",
+    "bin": "recycle",
+    "prep_step": "Empty and rinse; place in Metal, Glass & Plastic recycling.",
+    "official_ref": "DSNY - Metal, Glass & Plastic",
+    "official_url": "https://www.nyc.gov/assets/dsny/site/services/recycling/what-to-recycle"
+  },
+  {
+    "id": "nyc-glass-bottle",
+    "item_tags": ["glass bottle", "glass jar", "wine bottle", "beer bottle"],
+    "material": "glass",
+    "bin": "recycle",
+    "prep_step": "Empty and rinse; place in Metal, Glass & Plastic recycling.",
+    "official_ref": "DSNY - Metal, Glass & Plastic",
+    "official_url": "https://www.nyc.gov/assets/dsny/site/services/recycling/what-to-recycle"
+  },
+  {
+    "id": "nyc-food-scraps",
+    "item_tags": ["food scraps", "banana peel", "coffee grounds", "apple core", "leftovers"],
+    "material": "organic",
+    "bin": "compost",
+    "prep_step": "Place in your NYC brown compost bin or smart compost bin.",
+    "official_ref": "DSNY - Curbside Composting",
+    "official_url": "https://www.nyc.gov/assets/dsny/site/services/food-scraps-and-yard-waste-page/overview-food-scraps"
+  }
+]

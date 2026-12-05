@@ -1,0 +1,77 @@
+[
+  {
+    "id": "berlin-greasy-pizza-box",
+    "item_tags": ["pizza box", "greasy pizza box", "soiled cardboard", "food-soiled paper"],
+    "material": "cardboard",
+    "bin": "trash",
+    "prep_step": "Food-soiled cardboard cannot be recycled in the Blaue Tonne; place greasy pizza boxes in Restmüll (black/grey bin).",
+    "uncertainty_prompt": "Is the pizza box stained with grease or food residue?",
+    "official_ref": "BSR - Trenntstadt Berlin",
+    "official_url": "https://www.bsr.de/abfall-abc"
+  },
+  {
+    "id": "berlin-clean-cardboard",
+    "item_tags": ["cardboard", "shipping box", "clean cardboard", "corrugated box", "paper"],
+    "material": "cardboard",
+    "bin": "recycle",
+    "prep_step": "Flatten clean, dry cardboard and place in the Blaue Tonne (paper/cardboard).",
+    "official_ref": "BSR - Altpapier (Blaue Tonne)",
+    "official_url": "https://www.bsr.de/abfall-abc"
+  },
+  {
+    "id": "berlin-coffee-cup",
+    "item_tags": ["coffee cup", "paper coffee cup", "disposable cup", "hot cup"],
+    "material": "mixed",
+    "bin": "trash",
+    "prep_step": "Empty liquid, place plastic lid in Gelbe Tonne, and put the coated paper cup in Restmüll.",
+    "uncertainty_prompt": "Is this a coated paper cup or a reusable/Pfand cup?",
+    "official_ref": "BSR - Coffee-to-go Becher",
+    "official_url": "https://www.bsr.de/abfall-abc"
+  },
+  {
+    "id": "berlin-plastic-lid",
+    "item_tags": ["coffee lid", "plastic lid", "cup lid", "rigid plastic lid"],
+    "material": "plastic_rigid",
+    "bin": "recycle",
+    "prep_step": "Place clean plastic packaging and lids in the Gelbe Tonne / Wertstofftonne.",
+    "official_ref": "BSR - Wertstofftonne",
+    "official_url": "https://www.bsr.de/abfall-abc"
+  },
+  {
+    "id": "berlin-plastic-film",
+    "item_tags": ["plastic bag", "plastic film", "cling wrap", "bubble wrap", "packaging film"],
+    "material": "plastic_film",
+    "bin": "recycle",
+    "prep_step": "Empty completely and place in the Gelbe Tonne / Wertstofftonne.",
+    "uncertainty_prompt": "Is this packaging film (Wertstofftonne) or heavily soiled?",
+    "official_ref": "BSR - Folien & Tüten",
+    "official_url": "https://www.bsr.de/abfall-abc"
+  },
+  {
+    "id": "berlin-aluminum-can",
+    "item_tags": ["aluminum can", "soda can", "beer can", "tin can", "metal can"],
+    "material": "metal",
+    "bin": "recycle",
+    "prep_step": "Return Pfand cans to a supermarket reverse-vending machine; place non-Pfand metal cans in the Gelbe Tonne.",
+    "official_ref": "BSR - Metallverpackungen",
+    "official_url": "https://www.bsr.de/abfall-abc"
+  },
+  {
+    "id": "berlin-glass-bottle",
+    "item_tags": ["glass bottle", "glass jar", "wine bottle", "beer bottle"],
+    "material": "glass",
+    "bin": "recycle",
+    "prep_step": "Sort by color (white, green, brown) into neighborhood Altglas containers; return Pfand bottles to stores.",
+    "official_ref": "BSR - Altglas",
+    "official_url": "https://www.bsr.de/abfall-abc"
+  },
+  {
+    "id": "berlin-food-scraps",
+    "item_tags": ["food scraps", "banana peel", "coffee grounds", "apple core", "leftovers"],
+    "material": "organic",
+    "bin": "compost",
+    "prep_step": "Place in the Biotonne (brown bin); use paper bags only, no plastic bags.",
+    "official_ref": "BSR - Biotonne",
+    "official_url": "https://www.bsr.de/abfall-abc"
+  }
+]
